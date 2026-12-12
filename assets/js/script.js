@@ -258,13 +258,34 @@
 
   async function runDemo() {
     const intro = document.getElementById("intro-scene");
-    if (intro && !intro.classList.contains("hide")) {
-      intro.classList.add("hide");
-      document.body.style.overflow = "";
-    }
+    const plane = document.getElementById("planeIcon");
 
     window.scrollTo({ top: 0, behavior: "auto" });
-    await wait(2200);
+
+    // replay the intro flight scene from the very start
+    if (intro) {
+      intro.classList.remove("hide");
+      intro.style.display = "";
+      document.body.style.overflow = "hidden";
+    }
+    if (plane) {
+      plane.style.opacity = "0";
+      plane.style.left = "0";
+      plane.style.top = "0";
+      plane.style.transform = "";
+    }
+    await wait(50);
+    animatePlane();
+    await wait(prefersReducedMotion ? 500 : 5400);
+
+    if (intro) {
+      intro.classList.add("hide");
+      document.body.style.overflow = "";
+      setTimeout(() => {
+        intro.style.display = "none";
+      }, 1200);
+    }
+    await wait(300);
 
     scrollToEl(document.getElementById("story"));
     await wait(3000);
