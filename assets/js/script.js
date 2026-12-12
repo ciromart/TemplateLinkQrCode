@@ -163,7 +163,10 @@
   function spawnConfetti() {
     if (prefersReducedMotion) return;
     const colors = ["#f3c969", "#ff8fb1", "#8ec9ff", "#ffe3a3", "#ffffff"];
-    const piecesCount = window.innerWidth < 600 ? 60 : 110;
+    // a single burst (not two overlapping ones) keeps the number of pieces
+    // animating at once lower, which matters on less powerful phones
+    const piecesCount = window.innerWidth < 600 ? 70 : 130;
+    const frag = document.createDocumentFragment();
     for (let i = 0; i < piecesCount; i++) {
       const piece = document.createElement("div");
       piece.className = "confetti-piece";
@@ -175,9 +178,10 @@
       const duration = Math.random() * 2 + 2.6;
       piece.style.animationDuration = duration + "s";
       piece.style.animationDelay = Math.random() * 0.4 + "s";
-      document.body.appendChild(piece);
-      setTimeout(() => piece.remove(), (duration + 0.5) * 1000);
+      piece.addEventListener("animationend", () => piece.remove());
+      frag.appendChild(piece);
     }
+    document.body.appendChild(frag);
   }
 
   function setupGiftbox() {
@@ -192,7 +196,6 @@
       contents.classList.add("show");
       document.querySelectorAll(".locked").forEach((el) => el.classList.remove("locked"));
       spawnConfetti();
-      setTimeout(spawnConfetti, 500);
       contents.querySelectorAll(".reveal, .section-title, .section-pretitle, .section-text").forEach((el) => {
         el.classList.add("in-view");
       });
