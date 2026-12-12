@@ -296,6 +296,30 @@ section{
   transform:translateY(0);
 }
 
+/* AVATAR DUO (two example "fake person" portraits, shown as a profile-pair badge) */
+.avatar-duo{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin-bottom:16px;
+}
+.avatar-duo img{
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:50% 25%;
+  border:3px solid var(--navy-950);
+  box-shadow:0 8px 20px rgba(0,0,0,.45);
+}
+.avatar-duo img:first-child{margin-right:-16px;}
+.avatar-duo.large img{
+  width:84px;
+  height:84px;
+  border-width:4px;
+}
+.avatar-duo.large img:first-child{margin-right:-22px;}
+
 /* HERO */
 #hero{
   background:var(--navy-950);
@@ -798,12 +822,6 @@ section{
 }
 .lock-cta:hover{transform:translateY(-2px);}
 .lock-cta:active{transform:scale(.96);}
-.final-photo{
-  width:min(90vw,340px);
-  border-radius:20px;
-  box-shadow:0 24px 60px rgba(0,0,0,.5);
-  margin-bottom:34px;
-}
 .final-script{
   font-size:clamp(32px,7vw,58px);
   color:var(--gold-soft);
