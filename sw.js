@@ -1,4 +1,4 @@
-const CACHE_NAME = "sorpresa-cache-v1";
+const CACHE_NAME = "sorpresa-cache-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -35,8 +35,28 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+// HTML/CSS/JS drive the page logic, so they must never be served stale:
+// always try the network first and only fall back to the cache offline.
+// Images/icons rarely change, so those stay cache-first for speed.
+const NETWORK_FIRST = ["document", "script", "style"];
+
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+
+  if (NETWORK_FIRST.includes(event.request.destination)) {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request).then((cached) => {

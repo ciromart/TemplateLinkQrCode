@@ -4,6 +4,10 @@
   let prefersReducedMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // id of the one-time auto-dismiss timer scheduled on page load, so it can be
+  // cancelled if the intro gets shown again later (e.g. by the demo replay)
+  let introDismissTimerId = null;
+
   /* ============ SCROLL PROGRESS BAR ============ */
   function setupScrollProgress() {
     const bar = document.getElementById("scrollProgress");
@@ -130,16 +134,19 @@
 
     document.body.style.overflow = "hidden";
 
-    skipBtn.addEventListener("click", hideIntro);
+    skipBtn.addEventListener("click", () => {
+      clearTimeout(introDismissTimerId);
+      hideIntro();
+    });
 
     if (prefersReducedMotion) {
       // don't force a multi-second animated intro on people who asked for less motion
-      setTimeout(hideIntro, 500);
+      introDismissTimerId = setTimeout(hideIntro, 500);
       return;
     }
 
     // auto-dismiss once the flight + caption finish
-    setTimeout(hideIntro, 5400);
+    introDismissTimerId = setTimeout(hideIntro, 5400);
   }
 
   /* ============ SCROLL REVEAL ============ */
@@ -269,6 +276,10 @@
     prefersReducedMotion = false;
 
     window.scrollTo({ top: 0, behavior: "auto" });
+
+    // cancel any still-pending auto-dismiss timer from the initial page load,
+    // so it can't fire mid-replay and cut the intro short
+    clearTimeout(introDismissTimerId);
 
     // replay the intro flight scene from the very start
     if (intro) {
