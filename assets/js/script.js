@@ -297,6 +297,16 @@
     });
   }
 
+  /* ============ PWA SERVICE WORKER ============ */
+  function setupServiceWorker() {
+    if (!("serviceWorker" in navigator)) return;
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {
+        // installability/offline support is a progressive enhancement; ignore failures
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     setupScrollProgress();
     buildStars();
@@ -306,5 +316,6 @@
     setupGiftbox();
     setupCountdown();
     setupDemoButton();
+    setupServiceWorker();
   });
 })();
