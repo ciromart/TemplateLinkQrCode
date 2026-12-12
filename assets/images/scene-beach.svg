@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skyBeach" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8ec9ff"/>
+      <stop offset="55%" stop-color="#ffd9a0"/>
+      <stop offset="100%" stop-color="#ff8fb1"/>
+    </linearGradient>
+    <linearGradient id="sandGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3c969"/>
+      <stop offset="100%" stop-color="#d9a84f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#skyBeach)"/>
+  <circle cx="900" cy="230" r="90" fill="#fff7e8" opacity="0.9"/>
+  <rect y="660" width="1200" height="240" fill="url(#sandGrad)"/>
+  <g fill="#1a1030" opacity="0.85">
+    <path d="M120,660 C118,500 160,380 140,300 C200,380 190,520 170,660 Z"/>
+    <path d="M140,330 C160,300 220,290 260,310 C220,320 190,330 170,350 Z"/>
+    <path d="M140,330 C120,300 70,284 30,300 C70,316 100,330 130,350 Z"/>
+    <path d="M150,310 C180,270 230,250 270,258 C232,278 200,296 170,320 Z"/>
+    <path d="M130,310 C100,264 50,246 10,254 C48,276 82,296 118,320 Z"/>
+  </g>
+  <g transform="translate(600,760)">
+    <path d="M-30,60 C-30,20 -22,-10 -12,-10 C-8,-10 -6,-4 -6,4 L-6,60 Z" fill="#1a1030"/>
+    <circle cx="-12" cy="-24" r="12" fill="#1a1030"/>
+    <path d="M30,60 C30,20 22,-10 12,-10 C8,-10 6,-4 6,4 L6,60 Z" fill="#1a1030"/>
+    <circle cx="12" cy="-24" r="12" fill="#1a1030"/>
+    <rect x="-7" y="6" width="14" height="5" rx="2.5" fill="#1a1030"/>
+  </g>
+  <text x="600" y="840" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#1a1030" opacity="0.32" letter-spacing="2">Foto di esempio — il tuo momento qui</text>
+</svg>
