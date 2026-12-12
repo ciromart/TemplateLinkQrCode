@@ -238,6 +238,36 @@ h1,h2,h3,.script{
 .skip-intro:hover{background:rgba(255,255,255,.18);}
 .skip-intro:active{transform:scale(.95);}
 
+/* ============ DEMO BUTTON ============ */
+.demo-btn{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:90;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  padding:10px 20px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(90deg,var(--gold),var(--pink));
+  color:#1a1030;
+  font-family:'Poppins',sans-serif;
+  font-weight:600;
+  font-size:13px;
+  letter-spacing:.3px;
+  cursor:pointer;
+  box-shadow:0 10px 26px rgba(0,0,0,.4);
+  transition:opacity .4s ease, transform .2s ease;
+}
+.demo-btn:hover{transform:translateY(-2px);}
+.demo-btn:active{transform:scale(.96);}
+.demo-btn.hidden{
+  opacity:0;
+  pointer-events:none;
+}
+
 /* ============ MAIN CONTENT ============ */
 main{
   position:relative;

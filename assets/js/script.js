@@ -246,6 +246,57 @@
     setInterval(tick, 1000);
   }
 
+  /* ============ AUTOPLAY DEMO ============ */
+  function wait(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  function scrollToEl(el) {
+    if (!el) return;
+    el.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+  }
+
+  async function runDemo() {
+    const intro = document.getElementById("intro-scene");
+    if (intro && !intro.classList.contains("hide")) {
+      intro.classList.add("hide");
+      document.body.style.overflow = "";
+    }
+
+    window.scrollTo({ top: 0, behavior: "auto" });
+    await wait(2200);
+
+    scrollToEl(document.getElementById("story"));
+    await wait(3000);
+
+    scrollToEl(document.getElementById("gift"));
+    await wait(1600);
+
+    const giftbox = document.getElementById("giftboxWrap");
+    if (giftbox && !giftbox.classList.contains("opened")) {
+      giftbox.click();
+    }
+    await wait(3200);
+
+    scrollToEl(document.querySelector(".flight-card"));
+    await wait(2400);
+
+    scrollToEl(document.getElementById("countdown"));
+    await wait(2600);
+
+    scrollToEl(document.getElementById("final"));
+    await wait(3000);
+  }
+
+  function setupDemoButton() {
+    const btn = document.getElementById("demoBtn");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      btn.classList.add("hidden");
+      setTimeout(runDemo, 2000);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     setupScrollProgress();
     buildStars();
@@ -254,5 +305,6 @@
     setupReveal();
     setupGiftbox();
     setupCountdown();
+    setupDemoButton();
   });
 })();
