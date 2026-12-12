@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const prefersReducedMotion =
+  let prefersReducedMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ============ SCROLL PROGRESS BAR ============ */
@@ -260,6 +260,11 @@
     const intro = document.getElementById("intro-scene");
     const plane = document.getElementById("planeIcon");
 
+    // the demo is an explicit, deliberate showcase for recording: always play
+    // the full animated experience, even if the device has "reduce motion" on
+    const originalReducedMotion = prefersReducedMotion;
+    prefersReducedMotion = false;
+
     window.scrollTo({ top: 0, behavior: "auto" });
 
     // replay the intro flight scene from the very start
@@ -307,6 +312,8 @@
 
     scrollToEl(document.getElementById("final"));
     await wait(3000);
+
+    prefersReducedMotion = originalReducedMotion;
   }
 
   function setupDemoButton() {
